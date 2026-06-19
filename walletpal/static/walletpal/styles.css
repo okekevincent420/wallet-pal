@@ -1,0 +1,41 @@
+body {
+    padding: 10px;
+}
+
+.button1 {
+    width: 105px;
+    height: 20px;
+    background-image: url('tiny.gif');
+    line-height: 20px;
+    padding-bottom: 2px;
+    vertical-align: middle;
+    font-family: "Lucida Grande", Geneva, Verdana, Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: white;
+    border: 1px solid transparent;
+}
+
+.category-checkbox input {
+    margin-right: 5px;
+}
+
+.new-category-input {
+    width: 100px;
+    padding: 0px;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+}
+
+.amount-input {
+    width: calc(100% - 20px); 
+    padding: 10px;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+}
+
+.description-textarea {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    margin-bottom: 16px;
+}

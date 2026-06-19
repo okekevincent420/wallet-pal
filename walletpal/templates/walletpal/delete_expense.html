@@ -1,0 +1,41 @@
+{% extends "walletpal/layout.html" %}
+
+{% block title %}Delete Expense{% endblock %}
+
+{% block body %}
+  <h2 style="text-decoration: underline;">Delete Expense</h2>
+  {% if user.is_authenticated %}
+  <p>Are you sure you want to delete <strong>{{expense.description}}</strong></p>
+  <button id="confirmButton" type="submit" class="btn btn-danger">Delete Expense</button>
+  
+        <script>
+          // Function to handle the button click
+          function handleClick() {
+              // Ask the user for confirmation
+              var result = confirm("Are you sure you want to proceed?");
+              
+              // Check the user's choice
+              if (result) {
+                  // Submit the form to trigger deletion
+                  document.getElementById("deleteExpenseForm").submit();
+              } else {
+                  alert("Action canceled!");
+              }
+          }
+      
+          // Attach the function to the button click event
+          document.getElementById("confirmButton").addEventListener("click", handleClick);
+        </script>
+      
+    <form id="deleteExpenseForm" method="post" action="{% url 'delete_expense' expense.id %}">
+      {% csrf_token %}
+      <input type="submit" style="display: none;">
+    </form>
+    <br>
+    <a href="{% url 'expense_list' %}">
+      <button class="btn btn-primary">Cancel</button>
+    </a>
+  {% else %}
+    <p>Please <a href="{% url 'login' %}">log in</a> to delete expenses.</p>
+  {% endif %}
+{% endblock %}
